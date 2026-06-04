@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Solar Energy Harvesting System - Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>☀️ Smart Solar Energy Harvesting System</h1>
+            <p>Real-time Monitoring Dashboard with Battery Management</p>
+        </header>
+
+        <!-- Status Indicator -->
+        <div class="status-bar">
+            <div class="status-item">
+                <span class="status-label">System Status:</span>
+                <span class="status-indicator online" id="systemStatus">🟢 ONLINE</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Last Update:</span>
+                <span id="lastUpdate">Just now</span>
+            </div>
+        </div>
+
+        <!-- Main Grid -->
+        <div class="main-grid">
+            
+            <!-- SOLAR PANEL SECTION -->
+            <section class="card solar-section">
+                <h2>☀️ Solar Panel Output</h2>
+                <div class="metrics-grid">
+                    <!-- Voltage Card -->
+                    <div class="metric-card">
+                        <div class="metric-label">Voltage</div>
+                        <div class="metric-value" id="solarVoltage">24.8</div>
+                        <div class="metric-unit">V</div>
+                        <div class="metric-bar">
+                            <div class="metric-fill" id="solarVoltageFill" style="width: 62%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Current Card -->
+                    <div class="metric-card">
+                        <div class="metric-label">Current</div>
+                        <div class="metric-value" id="solarCurrent">8.5</div>
+                        <div class="metric-unit">A</div>
+                        <div class="metric-bar">
+                            <div class="metric-fill" id="solarCurrentFill" style="width: 42.5%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Power Card -->
+                    <div class="metric-card highlight">
+                        <div class="metric-label">Power Output</div>
+                        <div class="metric-value" id="solarPower">210.8</div>
+                        <div class="metric-unit">W</div>
+                        <div class="metric-bar">
+                            <div class="metric-fill highlight" id="solarPowerFill" style="width: 70%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Angle Card -->
+                    <div class="metric-card">
+                        <div class="metric-label">Panel Angle</div>
+                        <div class="metric-value" id="panelAngle">35</div>
+                        <div class="metric-unit">°</div>
+                        <div class="angle-visualizer" id="angleVisualizer">
+                            <div class="angle-indicator" style="transform: rotate(35deg)"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BATTERY SECTION -->
+            <section class="card battery-section">
+                <h2>🔋 Battery Status & Management</h2>
+                <div class="metrics-grid">
+                    <!-- Battery Voltage -->
+                    <div class="metric-card">
+                        <div class="metric-label">Battery Voltage</div>
+                        <div class="metric-value" id="batteryVoltage">48.2</div>
+                        <div class="metric-unit">V</div>
+                        <div class="metric-bar">
+                            <div class="metric-fill" id="batteryVoltageFill" style="width: 80%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Battery Current -->
+                    <div class="metric-card">
+                        <div class="metric-label">Battery Current</div>
+                        <div class="metric-value" id="batteryCurrent">5.2</div>
+                        <div class="metric-unit">A</div>
+                        <div class="battery-status charging" id="batteryChargeStatus">⬆️ Charging</div>
+                    </div>
+
+                    <!-- SOC (State of Charge) -->
+                    <div class="metric-card highlight">
+                        <div class="metric-label">State of Charge</div>
+                        <div class="metric-value" id="batterySOC">82</div>
+                        <div class="metric-unit">%</div>
+                        <div class="soc-bar">
+                            <div class="soc-fill" id="socFill" style="width: 82%; background: linear-gradient(90deg, #4CAF50 0%, #8BC34A 100%);"></div>
+                        </div>
+                    </div>
+
+                    <!-- Temperature -->
+                    <div class="metric-card">
+                        <div class="metric-label">Temperature</div>
+                        <div class="metric-value" id="batteryTemp">28</div>
+                        <div class="metric-unit">°C</div>
+                        <div class="metric-bar">
+                            <div class="metric-fill temp" id="batteryTempFill" style="width: 56%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Battery Health Section -->
+                <div class="battery-health">
+                    <h3>Battery Health</h3>
+                    <div class="health-stats">
+                        <div class="health-item">
+                            <span>Health Status:</span>
+                            <span class="health-good" id="healthStatus">✓ Excellent</span>
+                        </div>
+                        <div class="health-item">
+                            <span>Cycle Count:</span>
+                            <span id="cycleCount">245</span>
+                        </div>
+                        <div class="health-item">
+                            <span>Estimated Life:</span>
+                            <span id="estimatedLife">3.2 years</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- POWER FLOW SECTION -->
+            <section class="card power-flow-section">
+                <h2>⚡ Power Flow Analysis</h2>
+                <div class="power-flow-diagram">
+                    <div class="flow-item">
+                        <div class="flow-label">Solar Input</div>
+                        <div class="flow-value" id="powerIn">210.8 W</div>
+                        <div class="flow-arrow">→</div>
+                    </div>
+                    <div class="flow-item">
+                        <div class="flow-label">Battery Charge</div>
+                        <div class="flow-value" id="batteryChargeRate">250 W</div>
+                        <div class="flow-arrow">→</div>
+                    </div>
+                    <div class="flow-item">
+                        <div class="flow-label">Load Power</div>
+                        <div class="flow-value" id="loadPower">156 W</div>
+                    </div>
+                </div>
+
+                <!-- Efficiency Stats -->
+                <div class="efficiency-stats">
+                    <div class="stat-box">
+                        <div class="stat-label">Overall Efficiency</div>
+                        <div class="stat-value" id="efficiency">87%</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Daily Energy Generated</div>
+                        <div class="stat-value" id="dailyEnergy">15.2 kWh</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-label">Daily Energy Used</div>
+                        <div class="stat-value" id="dailyUsed">12.8 kWh</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ALERTS & WARNINGS SECTION -->
+            <section class="card alerts-section">
+                <h2>⚠️ Alerts & Notifications</h2>
+                <div class="alerts-list" id="alertsList">
+                    <div class="alert-item success">
+                        <span class="alert-icon">✓</span>
+                        <span class="alert-text">System operating normally</span>
+                        <span class="alert-time">Now</span>
+                    </div>
+                    <div class="alert-item info">
+                        <span class="alert-icon">ℹ</span>
+                        <span class="alert-text">Battery charged to 82%</span>
+                        <span class="alert-time">5 min ago</span>
+                    </div>
+                    <div class="alert-item warning">
+                        <span class="alert-icon">!</span>
+                        <span class="alert-text">High temperature warning: 28°C</span>
+                        <span class="alert-time">15 min ago</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- REAL-TIME CHART SECTION -->
+            <section class="card chart-section">
+                <h2>📊 Real-Time Monitoring (Last 24 Hours)</h2>
+                <div class="chart-container">
+                    <canvas id="monitoringChart"></canvas>
+                </div>
+                <div class="chart-legend">
+                    <span class="legend-item" style="border-left: 4px solid #FFC107;">Solar Power</span>
+                    <span class="legend-item" style="border-left: 4px solid #4CAF50;">Battery SOC</span>
+                    <span class="legend-item" style="border-left: 4px solid #2196F3;">Temperature</span>
+                </div>
+            </section>
+
+            <!-- CONTROL PANEL SECTION -->
+            <section class="card control-section">
+                <h2>🎮 Control Panel</h2>
+                <div class="controls-grid">
+                    <div class="control-item">
+                        <label for="maxAngle">Max Panel Angle:</label>
+                        <input type="range" id="maxAngle" min="0" max="90" value="60" class="slider">
+                        <span id="maxAngleValue">60°</span>
+                    </div>
+                    <div class="control-item">
+                        <label for="minSolar">Min Solar Voltage Alarm:</label>
+                        <input type="range" id="minSolar" min="0" max="50" value="18" class="slider">
+                        <span id="minSolarValue">18V</span>
+                    </div>
+                    <div class="control-item">
+                        <label for="maxTemp">Max Temp Threshold:</label>
+                        <input type="range" id="maxTemp" min="20" max="60" value="45" class="slider">
+                        <span id="maxTempValue">45°C</span>
+                    </div>
+                    <div class="control-item">
+                        <label for="minBattery">Min Battery Alert:</label>
+                        <input type="range" id="minBattery" min="5" max="50" value="20" class="slider">
+                        <span id="minBatteryValue">20%</span>
+                    </div>
+                </div>
+                <div class="button-group">
+                    <button class="btn btn-primary" id="autoTrackBtn">📍 Auto Track ON</button>
+                    <button class="btn btn-secondary" id="resetBtn">↻ Reset Data</button>
+                    <button class="btn btn-secondary" id="exportBtn">📥 Export Data</button>
+                </div>
+            </section>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Smart Solar Energy Harvesting System v1.0 | Last Updated: <span id="footerTime">2026-06-04 12:30:45</span></p>
+        </footer>
+    </div>
+
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
